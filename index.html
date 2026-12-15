@@ -80,7 +80,7 @@
     --black: #0a0a0a;
     --white: #fafaf8;
     --cream: #f5f2ed;
-    --mid: #888;
+    --mid: #6b6b6b;
     --border: #d8d4ce;
     --serif: 'Cormorant Garamond', Georgia, serif;
     --sans: 'DM Sans', sans-serif;
@@ -94,6 +94,13 @@
     color: var(--black);
     overflow-x: hidden;
   }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 200;
+    background: var(--black); color: var(--white);
+    padding: 12px 20px; font-size: 13px; text-decoration: none;
+  }
+  .skip-link:focus { left: 0; }
 
   /* ── NAV ── */
   nav {
@@ -630,7 +637,7 @@
   .footer-logo img { height: 32px; width: auto; filter: invert(1); }
   .footer-tagline {
     font-family: var(--serif); font-size: 16px; font-style: italic;
-    font-weight: 300; color: #666; margin-top: 12px;
+    font-weight: 300; color: #aaaaaa; margin-top: 12px;
   }
 
   .footer-links {
@@ -638,12 +645,12 @@
   }
   .footer-col-title {
     font-family: var(--sans); font-size: 10px; letter-spacing: 0.25em;
-    text-transform: uppercase; color: #555; margin-bottom: 20px;
+    text-transform: uppercase; color: #aaaaaa; margin-bottom: 20px;
   }
   .footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .footer-col-links a {
     font-family: var(--sans); font-size: 13px; font-weight: 300;
-    text-decoration: none; color: #888; transition: color 0.3s;
+    text-decoration: none; color: #aaaaaa; transition: color 0.3s;
   }
   .footer-col-links a:hover { color: var(--white); }
 
@@ -652,10 +659,10 @@
     padding-top: 32px; max-width: 1200px; margin: 0 auto;
   }
   .footer-copy {
-    font-family: var(--sans); font-size: 12px; color: #555; font-weight: 300;
+    font-family: var(--sans); font-size: 12px; color: #aaaaaa; font-weight: 300;
   }
   .footer-insta {
-    font-family: var(--sans); font-size: 12px; color: #555;
+    font-family: var(--sans); font-size: 12px; color: #aaaaaa;
     text-decoration: none; letter-spacing: 0.05em;
     transition: color 0.3s;
   }
@@ -747,6 +754,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <!-- NAV -->
 <nav id="main-nav">
@@ -761,7 +769,7 @@
     <li><a href="#contact">Contact</a></li>
   </ul>
   <a href="#booking" class="nav-book">Book Now</a>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -774,6 +782,8 @@
   <a href="#booking" onclick="closeMobile()">Book</a>
   <a href="#contact" onclick="closeMobile()">Contact</a>
 </div>
+
+<main id="main-content">
 
 <!-- SECTION: HOME -->
 <section id="home" style="padding: 0;">
@@ -991,17 +1001,17 @@
         <input type="hidden" name="_subject" value="New Reservation Enquiry - Kayaal Beauty Lounge">
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Your Name</label>
-            <input type="text" name="name" class="form-input" placeholder="Full name" required>
+            <label class="form-label" for="bf-name">Your Name</label>
+            <input type="text" id="bf-name" name="name" class="form-input" placeholder="Full name" required autocomplete="name">
           </div>
           <div class="form-group">
-            <label class="form-label">Phone Number</label>
-            <input type="tel" name="phone" class="form-input" placeholder="+91 XXXXX XXXXX" required>
+            <label class="form-label" for="bf-phone">Phone Number</label>
+            <input type="tel" id="bf-phone" name="phone" class="form-input" placeholder="+91 XXXXX XXXXX" required autocomplete="tel">
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Service Required</label>
-          <select name="service" class="form-select form-input" required>
+          <label class="form-label" for="bf-service">Service Required</label>
+          <select id="bf-service" name="service" class="form-select form-input" required>
             <option value="" disabled selected>Select a service</option>
             <option>Hair Care</option>
             <option>Skin Care</option>
@@ -1014,17 +1024,17 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Preferred Date</label>
-            <input type="date" name="date" class="form-input" required>
+            <label class="form-label" for="bf-date">Preferred Date</label>
+            <input type="date" id="bf-date" name="date" class="form-input" required>
           </div>
           <div class="form-group">
-            <label class="form-label">Preferred Time</label>
-            <input type="time" name="time" class="form-input" required>
+            <label class="form-label" for="bf-time">Preferred Time</label>
+            <input type="time" id="bf-time" name="time" class="form-input" required>
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Additional Notes</label>
-          <textarea name="notes" class="form-textarea" placeholder="Any special requests or details..."></textarea>
+          <label class="form-label" for="bf-notes">Additional Notes</label>
+          <textarea id="bf-notes" name="notes" class="form-textarea" placeholder="Any special requests or details..."></textarea>
         </div>
         <button type="submit" class="btn-submit">Send Enquiry</button>
       </form>
@@ -1116,6 +1126,8 @@
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
@@ -1170,9 +1182,13 @@
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobile-menu');
   hamburger.addEventListener('click', () => {
-    mobileMenu.classList.toggle('open');
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
-  function closeMobile() { mobileMenu.classList.remove('open'); }
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }
 
   // Fade-in on scroll
   const faders = document.querySelectorAll('.fade-in');
