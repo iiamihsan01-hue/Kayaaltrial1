@@ -24,6 +24,8 @@
 <meta name="twitter:description" content="Kayaal Beauty Lounge is a luxury salon in Kodakara, Thrissur offering hair care, skin care, bridal makeup and spa wellness. Book your appointment today.">
 <meta name="twitter:image" content="https://kayaal.in/homeimg1.webp">
 <meta name="twitter:image:alt" content="Kayaal Beauty Lounge">
+<link rel="preload" as="image" href="homeimg1.webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="homeimg2.webp" media="(max-width: 900px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -745,8 +747,6 @@
     .form-row { grid-template-columns: 1fr; }
     .hero-top { padding-left: 24px; padding-right: 24px; }
     .hero-image-strip { height: 300px; margin-top: 40px; }
-    .hero-img-desktop { display: none !important; }
-    .hero-img-mobile { display: block !important; }
   }
 </style>
 </head>
@@ -791,8 +791,13 @@
     </div>
   </div>
   <div class="hero-image-strip">
-    <img class="hero-img-desktop" src="homeimg1.webp" alt="Kayaal Beauty Lounge – Kodakara's Favourite Family Beauty Clinic" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
-    <img class="hero-img-mobile" src="homeimg2.webp" alt="Kayaal Beauty Lounge – Kodakara's Favourite Family Beauty Clinic" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:none;">
+    <picture>
+      <source media="(max-width: 900px)" srcset="homeimg2.webp" type="image/webp">
+      <source media="(max-width: 900px)" srcset="homeimg2.jpg" type="image/jpeg">
+      <source srcset="homeimg1.webp" type="image/webp">
+      <source srcset="homeimg1.jpg" type="image/jpeg">
+      <img class="hero-img-desktop" src="homeimg1.webp" width="1920" height="690" fetchpriority="high" decoding="async" alt="Kayaal Beauty Lounge – Kodakara's Favourite Family Beauty Clinic" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;">
+    </picture>
     <span class="hero-scroll">Scroll</span>
   </div>
 </section>
@@ -943,16 +948,16 @@
     <h2 class="section-title">Gallery</h2>
   </div>
   <div class="gallery-grid">
-    <div class="gallery-item fade-in"><img src="Media/Bridal1.webp" alt="Bridal look by Kayaal"></div>
-    <div class="gallery-item fade-in"><img src="Media/wedding1.webp" alt="Wedding garland walk styled by Kayaal"></div>
-    <div class="gallery-item fade-in"><img src="Media/bridal2.webp" alt="Kerala bridal couple styled by Kayaal" style="object-position:center center;"></div>
-    <div class="gallery-item fade-in"><img src="Media/IMG-20260531-WA0045 (2).webp" alt="Wedding couple styled by Kayaal"></div>
-    <div class="gallery-item fade-in"><img src="Media/wedding2.webp" alt="Wedding couple entrance by Kayaal"></div>
-    <div class="gallery-item fade-in"><img src="Media/IMG_0669.webp" alt="Styled look by Kayaal"></div>
-    <div class="gallery-item fade-in"><img src="Media/wedding3.webp" alt="Wedding stage couple styled by Kayaal"></div>
-    <div class="gallery-item fade-in"><img src="Media/IMG-20260531-WA0040 (2).webp" alt="Bridal pink saree look by Kayaal"></div>
-    <div class="gallery-item fade-in"><img src="Media/wedding4.webp" alt="Wedding rose petal shower at Kayaal"></div>
-    <div class="gallery-item fade-in mobile-only"><img src="Media/bridal3.webp" alt="Bridal styling by Kayaal"></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/bridal-1.webp" type="image/webp"><img src="Media/bridal-1.jpg" width="1000" height="1778" loading="lazy" decoding="async" alt="Bridal look by Kayaal"></picture></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/wedding-1.webp" type="image/webp"><img src="Media/wedding-1.jpg" width="1000" height="1501" loading="lazy" decoding="async" alt="Wedding garland walk styled by Kayaal"></picture></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/bridal-2.webp" type="image/webp"><img src="Media/bridal-2.jpg" width="1000" height="1500" loading="lazy" decoding="async" alt="Kerala bridal couple styled by Kayaal" style="object-position:center center;"></picture></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/wedding-couple.webp" type="image/webp"><img src="Media/wedding-couple.jpg" width="854" height="1280" loading="lazy" decoding="async" alt="Wedding couple styled by Kayaal"></picture></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/wedding-2.webp" type="image/webp"><img src="Media/wedding-2.jpg" width="1000" height="1501" loading="lazy" decoding="async" alt="Wedding couple entrance by Kayaal"></picture></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/styled-look.webp" type="image/webp"><img src="Media/styled-look.jpg" width="1000" height="1333" loading="lazy" decoding="async" alt="Styled look by Kayaal"></picture></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/wedding-3.webp" type="image/webp"><img src="Media/wedding-3.jpg" width="1000" height="1501" loading="lazy" decoding="async" alt="Wedding stage couple styled by Kayaal"></picture></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/bridal-pink-saree.webp" type="image/webp"><img src="Media/bridal-pink-saree.jpg" width="1000" height="1333" loading="lazy" decoding="async" alt="Bridal pink saree look by Kayaal"></picture></div>
+    <div class="gallery-item fade-in"><picture><source srcset="Media/wedding-4.webp" type="image/webp"><img src="Media/wedding-4.jpg" width="1000" height="1501" loading="lazy" decoding="async" alt="Wedding rose petal shower at Kayaal"></picture></div>
+    <div class="gallery-item fade-in mobile-only"><picture><source srcset="Media/bridal-3.webp" type="image/webp"><img src="Media/bridal-3.jpg" width="853" height="1280" loading="lazy" decoding="async" alt="Bridal styling by Kayaal"></picture></div>
   </div>
   <div class="gallery-insta fade-in">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
