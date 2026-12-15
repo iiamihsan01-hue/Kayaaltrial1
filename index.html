@@ -239,10 +239,6 @@
     margin-top: 64px;
     position: relative; overflow: hidden;
   }
-  .hero-image-strip .placeholder-label {
-    font-family: var(--sans); font-size: 11px;
-    letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid);
-  }
   .hero-scroll {
     position: absolute; bottom: 32px; right: 48px;
     font-family: var(--sans); font-size: 11px;
@@ -1157,11 +1153,18 @@
 </footer>
 
 <script>
-  // Nav scroll
+  // Nav scroll (passive + rAF-throttled: identical behaviour, less main-thread work)
   const nav = document.getElementById('main-nav');
+  let ticking = false;
   window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-  });
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+        ticking = false;
+      });
+    }
+  }, { passive: true });
 
   // Hamburger
   const hamburger = document.getElementById('hamburger');
