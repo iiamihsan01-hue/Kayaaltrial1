@@ -27,6 +27,8 @@ create policy "Edge function insert only"
   with check (true);
 
 -- Only service role can read rows
+drop policy if exists "Edge function read only" on public.bookings;
+
 create policy "Edge function read only"
   on public.bookings
   for select
