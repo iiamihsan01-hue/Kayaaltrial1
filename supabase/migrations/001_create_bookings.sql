@@ -18,6 +18,8 @@ create table if not exists public.bookings (
 alter table public.bookings enable row level security;
 
 -- Only service role (Edge Function) can insert rows — no public access
+drop policy if exists "Edge function insert only" on public.bookings;
+
 create policy "Edge function insert only"
   on public.bookings
   for insert
@@ -32,6 +34,7 @@ create policy "Edge function read only"
   using (true);
 
 -- Add an index on created_at for easy sorting in dashboard
+drop index if exists bookings_created_at_idx;
 create index bookings_created_at_idx on public.bookings (created_at desc);
 
 -- Comment for clarity
